@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hingga Tua Bersama</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; padding: 20px; }
+    h1, h2 { text-align: center; color: #333; }
+    .player { text-align: center; margin-bottom: 20px; }
+    .language-toggle { text-align: center; margin-bottom: 20px; }
+    .lyrics { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    button { padding: 8px 16px; margin: 0 5px; border: none; border-radius: 5px; background: #4169e1; color: white; cursor: pointer; }
+    button:hover { background: #27408b; }
+    pre { white-space: pre-wrap; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>Hingga Tua Bersama</h1>
+  <div class="player">
+    <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/sAcac6m-dsU"
+      frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+
+  <div class="language-toggle">
+    <button onclick="showLyrics('id')">Bahasa Indonesia</button>
+    <button onclick="showLyrics('en')">English</button>
+  </div>
+
+  <div class="lyrics">
+    <h2 id="lyrics-title">Lirik Bahasa Indonesia</h2>
+    <pre id="lyrics-text"></pre>
+  </div>
+
+  <script>
+    const lyricsID = `
+Yeah-yeah
+No-oh, oh-oh
+
+Inikah kisah cinta yang aku sesali?
+Kini kautinggalkan diriku
+Ku tahu ini semua kesalahanku
+Yang s′lalu membuatmu terluka
+
+Maafkanlah, Sayangku
+Dengarkan janjiku
+
+Selama jantung ini berdetak
+Ku akan s'lalu menjagamu
+Hingga akhir waktu
+Selama nafas ini berhembus
+Tak akan ada cinta yang lain
+Hingga tua bersama, no-yeah
+
+Kumohon kembalilah dalam pelukanku
+Lihatlah diriku tanpamu (tanpamu)
+
+Maafkanlah, Sayangku
+Dengarkan janjiku
+
+Selama jantung ini berdetak
+Ku akan s′lalu menjagamu
+Hingga akhir waktu
+Selama nafas ini berhembus
+Tak akan ada cinta yang lain
+Hingga tua bersama
+
+Hati ini takkan mungkin tanpa cintamu
+Yang begitu tulus mencintaiku, uh-oh
+
+Hu, selama jantung ini berdetak
+Ku akan s'lalu menjagamu
+Hingga akhir waktu
+Selama nafas ini berhembus
+Tak akan ada cinta yang lain
+Hingga tua bersama
+
+(Selama jantung ini berdetak) uh-hu-oh
+Ku akan s'lalu menjagamu
+Hingga akhir waktu
+Selama nafas ini berhembus
+Tak akan ada cinta yang lain, oh-wo-ho
+Tak akan ada cinta yang lain
+Hingga tua bersama
+
+Ah-ah-mm
+Yeah-wo-wo-wo
+
+
+`;
+
+    const lyricsEN = `
+Yeah-yeah
+No-oh, oh-oh
+
+Is this the love story I regret?
+Now you leave me
+I know this is all my fault
+That always makes you hurt
+
+Forgive me, my love
+Listen to my promise
+
+As long as this heart beats
+I will always protect you
+Until the end of time
+As long as this breath blows
+There will be no other love
+Until we grow old together, no-yeah
+
+Please come back into my arms
+Look at me without you (without you)
+
+Forgive me, my love
+Listen to my promise
+
+As long as this heart beats
+I will always protect you
+Until the end of time
+As long as this breath blows
+There will be no other love
+Until we grow old together
+
+This heart will never be without your love
+That loves me so sincerely, uh-oh
+
+Hu, as long as this heart beats
+I will always protect you
+Until the end of time
+As long as this breath blows
+There will be no other love
+Until we grow old together
+(As long as this heart beats) uh-hu-oh
+I will always protect you
+Until end of time
+As long as this breath blows
+There will be no other love, oh-wo-ho
+There will be no other love
+Until we grow old together
+
+Ah-ah-mm
+Yeah-wo-wo-wo`;
+
+    function showLyrics(lang) {
+      const title = document.getElementById('lyrics-title');
+      const text = document.getElementById('lyrics-text');
+      if (lang === 'id') {
+        title.innerText = 'Lirik Bahasa Indonesia';
+        text.innerText = lyricsID.trim();
+      } else {
+        title.innerText = 'English Translation';
+        text.innerText = lyricsEN.trim();
+      }
+    }
+
+    // Tampilkan lirik Indonesia saat pertama kali halaman dimuat
+    showLyrics('id');
+  </script>
+<div style="text-align: center; margin: 50px 0;">
+  <a href="index.html" style="text-decoration: none;">
+    <button style="
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    "
+    onmouseover="this.style.transform='scale(1.05)'"
+    onmouseout="this.style.transform='scale(1)'">
+      ⬅️ Back to Home
+    </button>
+  </a>
+</div>
+
+</body>
+</html>

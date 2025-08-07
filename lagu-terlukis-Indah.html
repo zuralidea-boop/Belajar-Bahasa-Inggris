@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Terlukis Indah</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; padding: 20px; }
+    h1, h2 { text-align: center; color: #333; }
+    .player { text-align: center; margin-bottom: 20px; }
+    .language-toggle { text-align: center; margin-bottom: 20px; }
+    .lyrics { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    button { padding: 8px 16px; margin: 0 5px; border: none; border-radius: 5px; background: #007bff; color: white; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    pre { white-space: pre-wrap; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>Terlukis Indah</h1>
+  <div class="player">
+    <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/i90EvEZ3axw"
+      frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+
+  <div class="language-toggle">
+    <button onclick="showLyrics('id')">Bahasa Indonesia</button>
+    <button onclick="showLyrics('en')">English</button>
+  </div>
+
+  <div class="lyrics">
+    <h2 id="lyrics-title">Lirik Bahasa Indonesia</h2>
+    <pre id="lyrics-text"></pre>
+  </div>
+
+  <script>
+    const lyricsID = `
+Semenjak pertama ku jumpa dengannya
+Ada rasa yang berbeda
+Kutatap wajahmu tanpa ragu-ragu
+Ku mulai tersipu, oh
+
+Oh, inilah
+Cinta pertama bagi diri ini, wu-wu-uh
+Takkan ada yang bisa mengganti
+Semua rasa ini padamu
+
+Ku mulai merasakan rasa cinta
+Cinta yang tumbuh di setiap saat
+Kulukis sebuah kisah yang nyata
+Agar semua tak berakhir
+
+Kini kita bersama dan mulai semuanya
+Dan yakinkan hati kita berdua
+
+Oh, inilah
+Cinta pertama bagi diri ini, wu-uh-uh
+Takkan ada yang bisa mengganti
+Semua rasa ini padamu
+
+Ku mulai merasakan rasa cinta
+Cinta yang tumbuh di setiap saat
+Kulukis sebuah kisah yang nyata
+Agar semua tak berakhir
+Ku mulai merasakan rasa cinta
+Cinta yang tumbuh di setiap saat
+Kulukis semua kisah yang nyata
+Agar semua tak berakhir
+
+Ku yakin kau tahu
+Bahwa kau s'galanya
+Ku pun merasa
+(Berjanjilah) Berjanjilah pada diriku
+('Tuk s'lamanya) S'lamanya
+
+(Ku mulai merasakan) Rasa cinta
+Cinta yang tumbuh di setiap saat
+Kulukis sebuah kisah yang nyata
+Agar semua tak berakhir
+
+Semua kisah terlukis indah
+Kau dan aku akan s'lalu menyatu
+Dan yakinkan hati kita berdua
+
+Semua kisah terlukis indah
+Kau dan aku akan s'lalu menyatu
+Dan yakinkan hati kita berdua
+
+`;
+
+    const lyricsEN = `
+Since the first time I met him
+There's a different feeling
+I stare at your face without hesitation
+I start to blush, oh
+
+Oh, this is
+First love for me, wu-wu-uh
+No one can replace
+All these feelings for you
+
+I start to feel love
+Love that grows at every moment
+I paint a real story
+So that everything doesn't end
+
+Now we're together and start everything
+And convince our hearts together
+
+Oh, this is
+First love for me, wu-uh-uh
+No one can replace
+All these feelings for you
+
+I start to feel love
+Love that grows at every moment
+I paint a real story
+So that everything doesn't end
+I start to feel love
+Love that grows at every moment
+I paint all the real stories
+So that everything doesn't end
+
+I'm sure you know
+That you're everything
+I feel too
+(Promise) Promise me
+('Forever) Forever
+
+(I start to feel) The feeling of love
+Love that grows in every moment
+I paint a real story
+So that everything doesn't end
+
+All stories are beautifully painted
+You and I will always be together
+And convince our hearts together
+
+All stories are beautifully painted
+You and I will always be together
+And convince our hearts together
+`;
+
+    function showLyrics(lang) {
+      const title = document.getElementById('lyrics-title');
+      const text = document.getElementById('lyrics-text');
+      if (lang === 'id') {
+        title.innerText = 'Lirik Bahasa Indonesia';
+        text.innerText = lyricsID.trim();
+      } else {
+        title.innerText = 'English Translation';
+        text.innerText = lyricsEN.trim();
+      }
+    }
+
+    // Tampilkan lirik ID saat pertama kali halaman dimuat
+    showLyrics('id');
+  </script>
+<div style="text-align: center; margin: 50px 0;">
+  <a href="index.html" style="text-decoration: none;">
+    <button style="
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    "
+    onmouseover="this.style.transform='scale(1.05)'"
+    onmouseout="this.style.transform='scale(1)'">
+      ⬅️ Back to Home
+    </button>
+  </a>
+</div>
+</body>
+</html>

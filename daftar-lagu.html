@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Lagu Interaktif</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+      padding: 40px;
+      margin: 0;
+    }
+    h1 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+    .song {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      margin: 15px auto;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+    .song:hover {
+      transform: scale(1.02);
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .now-playing {
+      text-align: center;
+      color: #fff;
+      font-size: 1.2em;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎵 Daftar Lagu Interaktif</h1>
+  <div class="song">
+    <span>Tiara Andini - Gemintang Hatiku</span>
+    <button onclick="window.location.href='lagu-gemintang-hatiku.html'""lagu-gemintang-hatiku.html"">Play</button>
+  </div>
+  <div class="song">
+    <span>Rizky Febian Ft Ziva Magnolya - Terlukis Indah B</span>
+    <button onclick="window.location.href='lagu-terlukis-indah.html'""lagu-terlukis-indah.html"">Play</button>
+  </div>
+  <div class="song">
+    <span>Tiara Andini - Kupu-Kupu C</span>
+    <button onclick="window.location.href='lagu-kupu-kupu.html'""lagu-kupu-kupu.html"">Play</button>
+  </div>
+  <div class="song">
+    <span>Rizky Febian - Hingga Tua Bersama B</span>
+    <button onclick="window.location.href='lagu-hingga-tua-bersama.html'""lagu-hingga-tua-bersama.html"">Play</button>
+  </div>
+
+  <div class="now-playing" id="nowPlaying">Klik tombol Play untuk membuka halaman lagu</div>
+
+  <script>
+    function redirectToPage(pageUrl) {
+      window.location.href = pageUrl;
+    }
+  </script>
+<div style="text-align: center; margin: 50px 0;">
+  <a href="index.html" style="text-decoration: none;">
+    <button style="
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    "
+    onmouseover="this.style.transform='scale(1.05)'"
+    onmouseout="this.style.transform='scale(1)'">
+      ⬅️ Back to Home
+    </button>
+  </a>
+</div>
+
+</body>
+</html>

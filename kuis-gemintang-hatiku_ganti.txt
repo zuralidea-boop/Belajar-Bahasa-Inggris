@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemilang Hatiku Quiz</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #333;
+    }
+    header {
+      background: #ff758c;
+      color: white;
+      padding: 20px 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 10px;
+    }
+    main {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 720px;
+      padding: 25px 30px 40px;
+      margin-bottom: 40px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type=text] {
+      width: 100%;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 2px solid #ff758c;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      outline-offset: 2px;
+    }
+    input[type=radio] {
+      margin-right: 10px;
+      accent-color: #ff758c;
+    }
+    .question {
+      background: #ffe4e6;
+      border-left: 6px solid #ff758c;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+    .question h3 {
+      margin: 0 0 12px 0;
+      font-weight: 700;
+      color: #b0304a;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button {
+      background: #ff758c;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      padding: 12px 0;
+      width: 100%;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255,117,140,0.5);
+    }
+    button:hover {
+      background: #e65474;
+    }
+    .result, .leaderboard {
+      margin-top: 25px;
+      padding: 15px 20px;
+      background: #ffdde1;
+      border-radius: 12px;
+      border: 2px solid #ff758c;
+      font-weight: 700;
+      color: #a72e47;
+    }
+    .correct {
+      color: green;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .incorrect {
+      color: #b0304a;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .leaderboard h3 {
+      margin-top: 0;
+      text-align: center;
+      color: #a72e47;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      border: 1px solid #ff758c;
+      padding: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+    th {
+      background: #ff758c;
+      color: white;
+    }
+    footer {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>🎵 Gemilang Hatiku Quiz 🎵</header>
+  <main>
+    <div>
+      <label for="username">Enter your name:</label>
+      <input type="text" id="username" placeholder="Your name here" />
+    </div>
+    <form id="quizForm">
+      <!-- Questions inserted by JS -->
+    </form>
+    <button id="submitBtn">Submit Answers</button>
+    <div class="result" id="result" style="display:none;"></div>
+    <div class="leaderboard" id="leaderboard" style="display:none;">
+      <h3>🏆 Leaderboard - Top 5 🏆</h3>
+      <table>
+        <thead>
+          <tr><th>Rank</th><th>Name</th><th>Score</th><th>Time (s)</th></tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Made with ❤️ for SMP Students</footer>
+
+  <script>
+    const fullQuestions = [
+      { question: "What is the correct opening lyric of the song?", options: ["The sun shines brightly", "The sky starts to dim", "A star falls to the earth", "The rain slowly falls"], answer: "The sun shines brightly" },
+      { question: "What comes next after 'My little steps...'? ", options: ["reach the blue sky", "head to a new place", "walk a narrow path", "dance with the shadows"], answer: "head to a new place" },
+      { question: "Which line shows the spirit of the song?", options: ["I don’t want to leave", "My glorious heart shines", "Silent night comes again", "Your shadow always remains"], answer: "My glorious heart shines" },
+      { question: "This song is best sung during...", options: ["Independence Day", "School farewell", "Flag ceremony", "Night reflection"], answer: "School farewell" },
+      { question: "The meaning of 'my glorious heart' in the song is...", options: ["Deep sadness", "Joy and hope", "Past memories", "Endless loneliness"], answer: "Joy and hope" },
+      { question: "The tone of this song feels...", options: ["Gloomy and sad", "Energetic and cheerful", "Tense and fast", "Slow and dark"], answer: "Energetic and cheerful" },
+      { question: "The chorus of this song emphasizes...", options: ["Nature’s beauty", "Friend’s loyalty", "Dreams and aspirations", "Childhood struggles"], answer: "Dreams and aspirations" },
+      { question: "The dominant musical instrument in this song is...", options: ["Acoustic guitar", "Violin", "Piano", "Drums"], answer: "Piano" },
+      { question: "This song is sung by...", options: ["Children", "Elders", "Teachers", "Community leaders"], answer: "Children" },
+      { question: "The message of the song is to...", options: ["Be lazy", "Dream and work hard", "Cry together", "Forget your goals"], answer: "Dream and work hard" },
+      { question: "The background of the song's video shows...", options: ["A forest", "A school", "A beach", "A city"], answer: "A school" },
+      { question: "What word is repeated in the chorus?", options: ["Glory", "Hope", "Love", "Shine"], answer: "Shine" },
+      { question: "What is the emotion expressed by the singer?", options: ["Fear", "Confidence", "Sadness", "Boredom"], answer: "Confidence" },
+      { question: "Which phrase is used to describe dreams?", options: ["Flying high", "Brightly shine", "Never ending", "Golden future"], answer: "Brightly shine" },
+      { question: "The word 'gemilang' is best translated as...", options: ["Dark", "Lonely", "Glorious", "Simple"], answer: "Glorious" },
+      { question: "The phrase 'walk on and on' means...", options: ["To be tired", "To keep going", "To cry", "To wait"], answer: "To keep going" },
+      { question: "The melody of the song is...", options: ["Monotonous", "Cheerful", "Mysterious", "Sad"], answer: "Cheerful" },
+      { question: "The lyric 'I see a light ahead' means...", options: ["There’s a fire", "There’s hope", "It’s dark", "Something is burning"], answer: "There’s hope" },
+      { question: "The song encourages listeners to...", options: ["Give up", "Stay silent", "Be brave", "Be still"], answer: "Be brave" },
+      { question: "The tempo of the song is...", options: ["Fast", "Very slow", "Medium", "Very fast"], answer: "Medium" },
+      { question: "Which of these lines is NOT part of the song?", options: ["Step by step I move", "The mountain sings", "My heart shines bright", "My journey goes on"], answer: "The mountain sings" },
+      { question: "The main theme of the song is...", options: ["Loneliness", "Nature", "Hope and achievement", "Mystery"], answer: "Hope and achievement" },
+      { question: "Who is the song likely addressed to?", options: ["A friend", "The teacher", "The singer", "The future self"], answer: "The future self" },
+      { question: "Which of the following is a symbol in the song?", options: ["Shadow", "Light", "Clock", "Book"], answer: "Light" },
+      { question: "How does the singer describe the path ahead?", options: ["Dark and lonely", "Full of stones", "Bright and clear", "Unknown and scary"], answer: "Bright and clear" }
+    ];
+
+    // Pick n random questions
+    function pickRandomQuestions(arr, n) {
+      let shuffled = arr.slice().sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, n);
+    }
+
+    const NUM_QUESTIONS = 10;
+    let selectedQuestions = pickRandomQuestions(fullQuestions, NUM_QUESTIONS);
+
+    const quizForm = document.getElementById('quizForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultDiv = document.getElementById('result');
+    const leaderboardDiv = document.getElementById('leaderboard');
+    const leaderboardBody = document.getElementById('leaderboardBody');
+    const usernameInput = document.getElementById('username');
+
+    let startTime;
+
+    function renderQuestions() {
+      quizForm.innerHTML = '';
+      selectedQuestions.forEach((q, i) => {
+        const qDiv = document.createElement('div');
+        qDiv.classList.add('question');
+
+        const qTitle = document.createElement('h3');
+        qTitle.textContent = `Q${i + 1}. ${q.question}`;
+        qDiv.appendChild(qTitle);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.classList.add('options');
+
+        q.options.forEach((opt, idx) => {
+          const optionId = `q${i}_opt${idx}`;
+          const label = document.createElement('label');
+          label.setAttribute('for', optionId);
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.id = optionId;
+          radio.name = `q${i}`;
+          radio.value = opt;
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(opt));
+          optionsDiv.appendChild(label);
+        });
+
+        qDiv.appendChild(optionsDiv);
+        quizForm.appendChild(qDiv);
+      });
+    }
+
+    function calculateScore() {
+      let score = 0;
+      let unanswered = 0;
+      let detailedFeedback = '';
+
+      for (let i = 0; i < selectedQuestions.length; i++) {
+        const radios = document.getElementsByName(`q${i}`);
+        let userAnswer = null;
+        for (const r of radios) {
+          if (r.checked) {
+            userAnswer = r.value;
+            break;
+          }
+        }
+        if (userAnswer === null) {
+          unanswered++;
+          detailedFeedback += `<p>Q${i + 1}: <span class="incorrect">No answer selected</span>. Correct answer: <b>${selectedQuestions[i].answer}</b></p>`;
+        } else if (userAnswer === selectedQuestions[i].answer) {
+          score++;
+          detailedFeedback += `<p>Q${i + 1}: <span class="correct">Correct</span></p>`;
+        } else {
+          detailedFeedback += `<p>Q${i + 1}: <span class="incorrect">Wrong</span>. Your answer: <i>${userAnswer}</i>. Correct answer: <b>${selectedQuestions[i].answer}</b></p>`;
+        }
+      }
+
+      return {score, unanswered, feedback: detailedFeedback};
+    }
+
+    function saveScore(name, score, timeTaken) {
+      if (!name) return;
+
+      let leaderboard = JSON.parse(localStorage.getItem('gemilangLeaderboard') || '[]');
+      leaderboard.push({name, score, timeTaken});
+      // Sort by score desc, time asc
+      leaderboard.sort((a,b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.timeTaken - b.timeTaken;
+      });
+      // Keep top 5 only
+      leaderboard = leaderboard.slice(0, 5);
+      localStorage.setItem('gemilangLeaderboard', JSON.stringify(leaderboard));
+      return leaderboard;
+    }
+
+    function renderLeaderboard(leaderboard) {
+      if (!leaderboard || leaderboard.length === 0) {
+        leaderboardBody.innerHTML = '<tr><td colspan="4">No scores yet.</td></tr>';
+        return;
+      }
+      leaderboardBody.innerHTML = leaderboard.map((entry, idx) =>
+        `<tr>
+          <td>${idx + 1}</td>
+          <td>${entry.name}</td>
+          <td>${entry.score}</td>
+          <td>${entry.timeTaken.toFixed(1)}</td>
+        </tr>`).join('');
+    }
+
+    submitBtn.addEventListener('click', () => {
+      const username = usernameInput.value.trim();
+      if (username === '') {
+        alert('Please enter your name before submitting.');
+        return;
+      }
+      const endTime = performance.now();
+      const timeTaken = (endTime - startTime) / 1000;
+
+      const {score, unanswered, feedback} = calculateScore();
+
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `
+        <p>Hi <b>${username}</b>, your score is <b>${score}</b> out of ${NUM_QUESTIONS}.</p>
+        <p>Unanswered questions: <b>${unanswered}</b>.</p>
+        <hr>
+        <div>${feedback}</div>
+      `;
+
+      const leaderboard = saveScore(username, score, timeTaken);
+      renderLeaderboard(leaderboard);
+      leaderboardDiv.style.display = 'block';
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitted';
+    });
+
+    // Initial render
+    renderQuestions();
+    startTime = performance.now();
+  </script>
+</body>
+</html>

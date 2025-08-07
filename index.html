@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IYHALNESIA - Identitas Yatra Harmoni Alam Nusantara Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f5ff;
+        }
+        .heading {
+            font-family: 'Playfair Display', serif;
+        }
+        .page {
+            display: none;
+        }
+        .active-page {
+            display: block;
+        }
+        .lyrics-container {
+            max-height: 400px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        .lyrics-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .lyrics-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .lyrics-container::-webkit-scrollbar-thumb {
+            background: #6b46c1;
+            border-radius: 10px;
+        }
+        .lyrics-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+        .lyrics-line:hover {
+            background-color: rgba(107, 70, 193, 0.1);
+        }
+        .section-title {
+            font-weight: 600;
+            color: #6b46c1;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            transform: translateY(-2px);
+        }
+        .quiz-option.selected {
+            border-color: #6b46c1;
+            background-color: rgba(107, 70, 193, 0.1);
+        }
+        .profile-stat {
+            transition: all 0.3s ease;
+        }
+        .profile-stat:hover {
+            transform: translateY(-5px);
+        }
+        .song-card {
+            transition: all 0.3s ease;
+        }
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(107, 70, 193, 0.4);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #6b46c1;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-purple-800 to-indigo-700 text-white shadow-lg">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="flex items-center mb-4 md:mb-0">
+                        <div class="text-3xl font-bold heading">
+                            <span class="text-yellow-300">IYHAL</span><span>NESIA</span>
+                        </div>
+                        <div class="ml-3 text-sm italic text-purple-200">Identitas Yatra Harmoni Alam Nusantara Indonesia</div>
+                    </div>
+                    <nav class="flex space-x-6">
+                        <a href="#" class="nav-link active px-2 py-1 hover:text-yellow-300 transition-colors" onclick="showPage('home')">Beranda</a>
+                        <a href="daftar_lagu_beranda.html" class="nav-link px-2 py-1 hover:text-yellow-300 transition-colors" onclick="showPage('songs')">Lagu</a>
+                        <a href="#" class="nav-link px-2 py-1 hover:text-yellow-300 transition-colors" onclick="showPage('profile')">Profil</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-4 py-8">
+            <!-- Home Page -->
+            <div id="home" class="page active-page">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 heading text-purple-900">Belajar Bahasa Melalui Musik</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Tingkatkan kemampuan bahasa Indonesia dan Inggris Anda dengan cara yang menyenangkan melalui lagu-lagu pop Indonesia.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105">
+                        <div class="h-48 bg-gradient-to-r from-purple-500 to-indigo-600 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 heading text-purple-800">Belajar dengan Lagu</h3>
+                            <p class="text-gray-600 mb-4">Dengarkan lagu-lagu populer Indonesia sambil mempelajari lirik dalam bahasa Indonesia dan Inggris.</p>
+                            <button onclick="window.location.href='daftar-lagu.html'""daftar-lagu.html" class="bg-purple-700 hover:bg-purple-800 text-white font-medium py-2 px-4 rounded-lg transition-colors">Jelajahi Lagu</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform transition hover:scale-105">
+                        <div class="h-48 bg-gradient-to-r from-indigo-500 to-blue-600 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 heading text-purple-800">Uji Pemahaman</h3>
+                            <p class="text-gray-600 mb-4">Ikuti kuis interaktif untuk menguji pemahaman Anda tentang lirik dan arti lagu.</p>
+                            <<button onclick="window.location.href='daftar_kuis_lagu.html'""daftar_kuis_lagu.html" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">Mulai Kuis</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-12">
+                    <h2 class="text-2xl font-bold mb-6 heading text-center text-purple-900">Mengapa Belajar dengan IYHALNESIA?</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center p-4">
+                            <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2 text-purple-800">Belajar Sambil Menikmati</h3>
+                            <p class="text-gray-600">Nikmati musik favorit Anda sambil meningkatkan kemampuan bahasa.</p>
+                        </div>
+                        <div class="text-center p-4">
+                            <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2 text-purple-800">Kosakata dalam Konteks</h3>
+                            <p class="text-gray-600">Pelajari kata-kata baru dalam konteks yang bermakna dan mudah diingat.</p>
+                        </div>
+                        <div class="text-center p-4">
+                            <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2 text-purple-800">Pantau Kemajuan</h3>
+                            <p class="text-gray-600">Lacak kemajuan belajar Anda dan bandingkan dengan pengguna lain.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-700 to-indigo-800 rounded-xl shadow-lg p-8 text-white text-center">
+  <h2 class="text-2xl font-bold mb-4 heading">Mulai Perjalanan Bahasa Anda Sekarang</h2>
+  <p class="mb-6 text-purple-100">Bergabunglah dengan ribuan pelajar yang meningkatkan kemampuan bahasa mereka melalui musik.</p>
+  <a href="https://onboarding.ailearna.com/onboarding-x5j8n9p2k7m4?utm_source=google&utm_medium=wpay&utm_campaign=learna_wpay_go_wo_en_pmax_iap_purchase_040325&utm_content=learna_go_wpay_wo_en_pmax_speak_english&utm_term=&matchtype=&device=c&GeoLoc=9056692&placement=&network=x&campaign_id=22309988599&adset_id=&ad_id=&extension_id=&gad_source=1&gad_campaignid=22608545737&gbraid=0AAAAA-PowsBbbO5D_56oX6gNz1Q2WOY6_&gclid=Cj0KCQjwjJrCBhCXARIsAI5x66UKKbwT8lEFQXtY0Ael4rH5YzR_mOOWZchsmiendEzfiiEJaTvi6gEaAp-7EALw_wcB"
+     class="bg-yellow-400 hover:bg-yellow-500 text-purple-900 font-bold py-3 px-6 rounded-lg transition-colors inline-block">
+    Mulai Belajar
+  </a>
+</div>
+
+            </div>
+
+            <!-- Songs Page -->
+            <div id="songs" class="page">
+                <h1 class="text-3xl font-bold mb-8 heading text-purple-900 text-center">Koleksi Lagu</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    <div class="song-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-r from-purple-500 to-indigo-600 flex items-center justify-center relative">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">Gemintang Hatiku</h3>
+                                <p class="text-purple-200 text-sm">Pop Indonesia</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">Tingkat Kesulitan:</span>
+                                    <div class="flex mt-1">
+                                        <span class="text-yellow-500">★</span>
+                                        <span class="text-yellow-500">★</span>
+                                        <span class="text-yellow-500">★</span>
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm text-gray-500">Durasi:</span>
+                                    <p class="font-medium">4:15</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4 line-clamp-2">Lagu romantis tentang cinta yang bersinar seperti bintang di langit.</p>
+                            <div class="flex space-x-2">
+                                <button onclick="showLyrics('gemintang')" class="flex-1 bg-purple-700 hover:bg-purple-800 text-white font-medium py-2 px-4 rounded-lg transition-colors">Lirik</button>
+                                <button onclick="showNameInputModal('gemintang')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">Kuis</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Placeholder for more songs -->
+                    <div class="song-card bg-white rounded-xl shadow-lg overflow-hidden opacity-50">
+                        <div class="h-48 bg-gradient-to-r from-blue-500 to-cyan-600 flex items-center justify-center relative">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">Segera Hadir</h3>
+                                <p class="text-blue-200 text-sm">Pop Indonesia</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">Tingkat Kesulitan:</span>
+                                    <div class="flex mt-1">
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm text-gray-500">Durasi:</span>
+                                    <p class="font-medium">--:--</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4 line-clamp-2">Lagu baru akan segera ditambahkan. Nantikan update selanjutnya!</p>
+                            <div class="flex space-x-2">
+                                <button disabled class="flex-1 bg-gray-300 text-gray-500 font-medium py-2 px-4 rounded-lg cursor-not-allowed">Lirik</button>
+                                <button disabled class="flex-1 bg-gray-300 text-gray-500 font-medium py-2 px-4 rounded-lg cursor-not-allowed">Kuis</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="song-card bg-white rounded-xl shadow-lg overflow-hidden opacity-50">
+                        <div class="h-48 bg-gradient-to-r from-pink-500 to-rose-600 flex items-center justify-center relative">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-white opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">Segera Hadir</h3>
+                                <p class="text-pink-200 text-sm">Pop Indonesia</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <span class="text-sm text-gray-500">Tingkat Kesulitan:</span>
+                                    <div class="flex mt-1">
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                        <span class="text-gray-300">★</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-sm text-gray-500">Durasi:</span>
+                                    <p class="font-medium">--:--</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4 line-clamp-2">Lagu baru akan segera ditambahkan. Nantikan update selanjutnya!</p>
+                            <div class="flex space-x-2">
+                                <button disabled class="flex-1 bg-gray-300 text-gray-500 font-medium py-2 px-4 rounded-lg cursor-not-allowed">Lirik</button>
+                                <button disabled class="flex-1 bg-gray-300 text-gray-500 font-medium py-2 px-4 rounded-lg cursor-not-allowed">Kuis</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lyrics Page -->
+            <div id="lyrics" class="page">
+                <div class="flex items-center mb-6">
+                    <button onclick="showPage('songs')" class="mr-4 text-purple-700 hover:text-purple-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                    </button>
+                    <h1 class="text-3xl font-bold heading text-purple-900">Gemintang Hatiku</h1>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="text-xl font-bold heading text-purple-800">Lirik Lagu</h2>
+                                <div class="flex space-x-2">
+                                    <button id="indonesiaBtn" class="px-3 py-1 rounded-lg bg-purple-700 text-white text-sm font-medium">Indonesia</button>
+                                    <button id="englishBtn" class="px-3 py-1 rounded-lg bg-gray-200 text-gray-700 text-sm font-medium">English</button>
+                                    <button id="dualBtn" class="px-3 py-1 rounded-lg bg-gray-200 text-gray-700 text-sm font-medium">Dual</button>
+                                </div>
+                            </div>
+                            
+                            <div class="lyrics-container" id="lyricsContainer">
+                                <div class="section-title">Verse</div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Sejak pertama bertemu dirinya</div>
+                                    <div class="english hidden">From the beginning I saw him</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Hati tak bisa berpaling darinya</div>
+                                    <div class="english hidden">My heart can ignore him</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Tak ada setitik ragu</div>
+                                    <div class="english hidden">There is no doubt</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Jalani sisa hidup bersama</div>
+                                    <div class="english hidden">Live the rest of life together</div>
+                                </div>
+                                
+                                <div class="section-title">Chorus</div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Hati ini terbius candu asmaramu</div>
+                                    <div class="english hidden">This heart is anesthetized by your love addiction</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Namamu melintang di hatiku</div>
+                                    <div class="english hidden">Your name makes line in my heart</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Kemilau gemintang di hatiku</div>
+                                    <div class="english hidden">Shimmering splendid in my heart</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Senyumanmu, oh, kasih</div>
+                                    <div class="english hidden">Your smile oh baby</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Hiasi bingkai asmaraku</div>
+                                    <div class="english hidden">Decorate my love frame</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Kau menjadi bintang di hatiku</div>
+                                    <div class="english hidden">You'll be a star in my heart</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Kemilau gemintang di hatiku</div>
+                                    <div class="english hidden">Shimmering splendid in my heart</div>
+                                </div>
+                                
+                                <div class="section-title">Verse</div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Meski mentari terangi dunia</div>
+                                    <div class="english hidden">Although the sun shine in this world</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Sinar matamu kalahkan semua cahaya, hoo-ey, eh</div>
+                                    <div class="english hidden">Your eye beats all the lights, hoo-ey, eh</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Tak ada setitik ragu</div>
+                                    <div class="english hidden">There is no doubt</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Jalani sisa hidup bersama</div>
+                                    <div class="english hidden">Live the rest of life together</div>
+                                </div>
+                                
+                                <!-- More lyrics would continue here -->
+                                <div class="section-title">Chorus</div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Hati ini terbius candu asmaramu</div>
+                                    <div class="english hidden">This heart is anesthetized by your love addiction</div>
+                                </div>
+                                <!-- More chorus lyrics... -->
+                                
+                                <div class="section-title">Verse</div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Tak ada kata yang mampu lukiskan rasa, hoo</div>
+                                    <div class="english hidden">Ain't no word worth describing, hoo</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Cerita antara kita berdua, hoo</div>
+                                    <div class="english hidden">The story between the two of us, hoo</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Wahai pelita nurani</div>
+                                    <div class="english hidden">O lamp of conscience</div>
+                                </div>
+                                <div class="lyrics-line">
+                                    <div class="indonesia">Sinarmu terang abadi, hoo</div>
+                                    <div class="english hidden">Your light is eternal light</div>
+                                </div>
+                                
+                                <!-- Final chorus and outro would continue -->
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h2 class="text-xl font-bold mb-4 heading text-purple-800">Kosakata Penting</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="border border-purple-200 rounded-lg p-3 bg-purple-50">
+                                    <div class="font-semibold text-purple-800">gemintang</div>
+                                    <div class="text-sm text-gray-600">bintang-bintang / stars</div>
+                                </div>
+                                <div class="border border-purple-200 rounded-lg p-3 bg-purple-50">
+                                    <div class="font-semibold text-purple-800">terbius</div>
+                                    <div class="text-sm text-gray-600">terpengaruh / anesthetized</div>
+                                </div>
+                                <div class="border border-purple-200 rounded-lg p-3 bg-purple-50">
+                                    <div class="font-semibold text-purple-800">candu</div>
+                                    <div class="text-sm text-gray-600">kecanduan / addiction</div>
+                                </div>
+                                <div class="border border-purple-200 rounded-lg p-3 bg-purple-50">
+                                    <div class="font-semibold text-purple-800">melintang</div>
+                                    <div class="text-sm text-gray-600">membentang / stretches across</div>
+                                </div>
+                                <div class="border border-purple-200 rounded-lg p-3 bg-purple-50">
+                                    <div class="font-semibold text-purple-800">kemilau</div>
+                                    <div class="text-sm text-gray-600">berkilau / shimmering</div>
+                                </div>
+                                <div class="border border-purple-200 rounded-lg p-3 bg-purple-50">
+                                    <div class="font-semibold text-purple-800">pelita</div>
+                                    <div class="text-sm text-gray-600">cahaya / lamp, light</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                            <h2 class="text-xl font-bold mb-4 heading text-purple-800">Dengarkan Lagu</h2>
+                            <div class="bg-purple-100 rounded-lg p-4 text-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-purple-700 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p class="text-purple-800 font-medium mb-2">Demo Audio Player</p>
+                                <p class="text-sm text-gray-600 mb-4">Fitur audio akan segera tersedia</p>
+                                <div class="w-full bg-purple-200 rounded-full h-2 mb-2">
+                                    <div class="bg-purple-700 h-2 rounded-full w-1/3"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-gray-600">
+                                    <span>1:25</span>
+                                    <span>4:15</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h2 class="text-xl font-bold mb-4 heading text-purple-800">Tentang Lagu</h2>
+                            <p class="text-gray-600 mb-4">
+                                "Gemintang Hatiku" adalah lagu pop Indonesia yang menggunakan metafora bintang-bintang untuk menggambarkan perasaan cinta yang bersinar terang.
+                            </p>
+                            <div class="border-t border-gray-200 pt-4 mt-4">
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Penyanyi:</span>
+                                    <span class="font-medium">Penyanyi Indonesia</span>
+                                </div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Tahun Rilis:</span>
+                                    <span class="font-medium">2023</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Genre:</span>
+                                    <span class="font-medium">Pop</span>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <button onclick="showNameInputModal('gemintang')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">Ikuti Kuis</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Page -->
+            <div id="quiz" class="page">
+                <div class="flex items-center mb-6">
+                    <button onclick="showPage('songs')" class="mr-4 text-purple-700 hover:text-purple-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                    </button>
+                    <h1 class="text-3xl font-bold heading text-purple-900">Kuis: Gemintang Hatiku</h1>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold heading text-purple-800">Peserta: <span id="quizUserName">-</span></h2>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="mr-4">
+                                <span class="text-sm text-gray-500">Skor:</span>
+                                <span id="quizScore" class="ml-1 font-bold text-lg text-purple-800">0</span>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500">Pertanyaan:</span>
+                                <span id="questionNumber" class="ml-1 font-bold text-lg text-purple-800">1</span>
+                                <span class="text-gray-400">/</span>
+                                <span id="totalQuestions" class="text-gray-600">5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="quizContainer">
+                        <!-- Quiz questions will be dynamically inserted here -->
+                        <div id="question1" class="quiz-question">
+                            <h3 class="text-lg font-semibold mb-3">1. Apa arti dari "gemintang" dalam bahasa Inggris?</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50" data-correct="true">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Stars</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Moon</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Sun</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Light</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="question2" class="quiz-question hidden">
+                            <h3 class="text-lg font-semibold mb-3">2. Apa arti dari "terbius" dalam konteks lagu ini?</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Sleeping</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50" data-correct="true">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Anesthetized/Enchanted</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Confused</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Angry</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="question3" class="quiz-question hidden">
+                            <h3 class="text-lg font-semibold mb-3">3. Lengkapi lirik berikut: "Kau menjadi _____ di hatiku"</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Matahari</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Bulan</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50" data-correct="true">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Bintang</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Cahaya</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="question4" class="quiz-question hidden">
+                            <h3 class="text-lg font-semibold mb-3">4. Apa arti dari "pelita nurani" dalam bahasa Inggris?</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Heart of gold</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50" data-correct="true">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Lamp of conscience</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Light of day</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Bright soul</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="question5" class="quiz-question hidden">
+                            <h3 class="text-lg font-semibold mb-3">5. Apa tema utama dari lagu "Gemintang Hatiku"?</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Kesedihan</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Persahabatan</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50" data-correct="true">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Cinta</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                    <div class="flex items-center">
+                                        <div class="h-5 w-5 rounded-full border border-gray-300 mr-3 flex-shrink-0 option-marker"></div>
+                                        <div>Perjuangan</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="quizResult" class="hidden text-center py-6">
+                            <div class="mb-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 mx-auto text-yellow-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                                </svg>
+                                <h2 class="text-2xl font-bold heading text-purple-900 mb-2">Selamat!</h2>
+                                <p class="text-gray-600 mb-2">Anda telah menyelesaikan kuis.</p>
+                                <div class="text-3xl font-bold text-purple-800 mb-4">Skor: <span id="finalScore">0</span>/5</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                                <div class="bg-purple-50 rounded-lg p-4 text-center">
+                                    <div class="text-sm text-gray-600 mb-1">Jawaban Benar</div>
+                                    <div id="correctAnswers" class="text-xl font-bold text-green-600">0</div>
+                                </div>
+                                <div class="bg-purple-50 rounded-lg p-4 text-center">
+                                    <div class="text-sm text-gray-600 mb-1">Jawaban Salah</div>
+                                    <div id="wrongAnswers" class="text-xl font-bold text-red-600">0</div>
+                                </div>
+                                <div class="bg-purple-50 rounded-lg p-4 text-center">
+                                    <div class="text-sm text-gray-600 mb-1">Akurasi</div>
+                                    <div id="accuracy" class="text-xl font-bold text-purple-800">0%</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col md:flex-row justify-center space-y-3 md:space-y-0 md:space-x-4">
+                                <button onclick="retakeQuiz()" class="bg-purple-700 hover:bg-purple-800 text-white font-medium py-2 px-6 rounded-lg transition-colors">Coba Lagi</button>
+                                <button onclick="showPage('songs')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-6 rounded-lg transition-colors">Pilih Lagu Lain</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-between">
+                        <button id="prevBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors hidden">
+                            <div class="flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                                </svg>
+                                Sebelumnya
+                            </div>
+                        </button>
+                        <div class="flex-grow"></div>
+                        <button id="nextBtn" class="bg-purple-700 hover:bg-purple-800 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            <div class="flex items-center">
+                                Selanjutnya
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile" class="page">
+                <h1 class="text-3xl font-bold mb-8 heading text-purple-900 text-center">Profil Saya</h1>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                            </div>
+                            <h2 class="text-xl font-bold mb-1 heading text-purple-800">Pengguna IYHALNESIA</h2>
+                            <p class="text-gray-500 mb-4">Bergabung: Juni 2023</p>
+                            
+                            <div class="grid grid-cols-3 gap-2 mb-6">
+                                <div class="profile-stat bg-purple-50 rounded-lg p-3">
+                                    <div class="text-2xl font-bold text-purple-800">3</div>
+                                    <div class="text-xs text-gray-500">Lagu</div>
+                                </div>
+                                <div class="profile-stat bg-purple-50 rounded-lg p-3">
+                                    <div class="text-2xl font-bold text-purple-800">12</div>
+                                    <div class="text-xs text-gray-500">Kuis</div>
+                                </div>
+                                <div class="profile-stat bg-purple-50 rounded-lg p-3">
+                                    <div class="text-2xl font-bold text-purple-800">85%</div>
+                                    <div class="text-xs text-gray-500">Akurasi</div>
+                                </div>
+                            </div>
+                            
+                            <div class="border-t border-gray-200 pt-4">
+                                <h3 class="font-semibold mb-2 text-purple-800">Level Bahasa</h3>
+                                <div class="flex items-center justify-center mb-2">
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-purple-700 h-2.5 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                    <span class="ml-2 text-sm font-medium text-gray-600">65%</span>
+                                </div>
+                                <p class="text-sm text-gray-500">Tingkat Menengah</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                            <h2 class="text-xl font-bold mb-4 heading text-purple-800">Statistik Belajar</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <h3 class="font-semibold mb-2 text-purple-800">Lagu yang Dipelajari</h3>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-center">
+                                            <span>Gemintang Hatiku</span>
+                                            <span class="text-green-600 font-medium">Selesai</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span>Lagu 2</span>
+                                            <span class="text-yellow-600 font-medium">Sedang Dipelajari</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span>Lagu 3</span>
+                                            <span class="text-gray-400 font-medium">Belum Dimulai</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <h3 class="font-semibold mb-2 text-purple-800">Kuis Terakhir</h3>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-center">
+                                            <span>Gemintang Hatiku</span>
+                                            <span class="text-purple-800 font-medium">4/5</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span>Lagu 2</span>
+                                            <span class="text-purple-800 font-medium">3/5</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span>Lagu 3</span>
+                                            <span class="text-purple-800 font-medium">5/5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="font-semibold mb-3 text-purple-800">Kemajuan Kosakata</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                                <div class="bg-purple-50 rounded-lg p-3 text-center">
+                                    <div class="text-xl font-bold text-purple-800">42</div>
+                                    <div class="text-xs text-gray-500">Kata Dipelajari</div>
+                                </div>
+                                <div class="bg-purple-50 rounded-lg p-3 text-center">
+                                    <div class="text-xl font-bold text-purple-800">28</div>
+                                    <div class="text-xs text-gray-500">Kata Dikuasai</div>
+                                </div>
+                                <div class="bg-purple-50 rounded-lg p-3 text-center">
+                                    <div class="text-xl font-bold text-purple-800">14</div>
+                                    <div class="text-xs text-gray-500">Perlu Diulang</div>
+                                </div>
+                                <div class="bg-purple-50 rounded-lg p-3 text-center">
+                                    <div class="text-xl font-bold text-purple-800">67%</div>
+                                    <div class="text-xs text-gray-500">Tingkat Penguasaan</div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="font-semibold mb-3 text-purple-800">Papan Peringkat</h3>
+                            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Peringkat</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pengguna</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Skor</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr class="bg-yellow-50">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">1</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">Budi S.</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">980</div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">2</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">Siti R.</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">875</div>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-purple-50">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">3</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-purple-800">Anda</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">820</div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">4</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">Andi P.</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">790</div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">5</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-gray-900">Maya K.</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-900">765</div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <div class="text-2xl font-bold heading">
+                            <span class="text-yellow-300">IYHAL</span><span>NESIA</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Identitas Yatra Harmoni Alam Nusantara Indonesia</p>
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="#" class="hover:text-yellow-300 transition-colors">Tentang Kami</a>
+                        <a href="#" class="hover:text-yellow-300 transition-colors">Kontak</a>
+                        <a href="#" class="hover:text-yellow-300 transition-colors">Bantuan</a>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 mt-6 pt-6 text-center text-sm text-gray-400">
+                    &copy; 2023 IYHALNESIA. Hak Cipta Dilindungi.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Name Input Modal -->
+    <div id="nameInputModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl p-6 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold mb-4 heading text-purple-900">Masukkan Nama Anda</h2>
+            <p class="text-gray-600 mb-6">Silakan masukkan nama Anda untuk memulai kuis.</p>
+            <input type="text" id="userName" class="w-full border border-gray-300 rounded-lg px-4 py-2 mb-6 focus:outline-none focus:ring-2 focus:ring-purple-600" placeholder="Nama Anda">
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeNameInputModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">Batal</button>
+                <button onclick="startQuiz()" class="px-4 py-2 bg-purple-700 text-white rounded-lg hover:bg-purple-800 transition-colors">Mulai Kuis</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentPage = 'home';
+        let currentQuestion = 1;
+        let totalQuestions = 5;
+        let quizScore = 0;
+        let selectedSong = '';
+        let userName = '';
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up lyrics language toggle
+            document.getElementById('indonesiaBtn').addEventListener('click', function() {
+                setLyricsLanguage('indonesia');
+            });
+            
+            document.getElementById('englishBtn').addEventListener('click', function() {
+                setLyricsLanguage('english');
+            });
+            
+            document.getElementById('dualBtn').addEventListener('click', function() {
+                setLyricsLanguage('dual');
+            });
+            
+            // Set up quiz navigation
+            document.getElementById('nextBtn').addEventListener('click', function() {
+                if (currentQuestion < totalQuestions) {
+                    goToQuestion(currentQuestion + 1);
+                } else {
+                    showQuizResult();
+                }
+            });
+            
+            document.getElementById('prevBtn').addEventListener('click', function() {
+                if (currentQuestion > 1) {
+                    goToQuestion(currentQuestion - 1);
+                }
+            });
+            
+            // Set up quiz options
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    selectOption(this);
+                });
+            });
+        });
+        
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageName).classList.add('active-page');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the corresponding nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('onclick').includes(pageName)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            currentPage = pageName;
+        }
+        
+        // Show lyrics page
+        function showLyrics(songId) {
+            selectedSong = songId;
+            showPage('lyrics');
+        }
+        
+        // Set lyrics language
+        function setLyricsLanguage(language) {
+            const indonesiaBtn = document.getElementById('indonesiaBtn');
+            const englishBtn = document.getElementById('englishBtn');
+            const dualBtn = document.getElementById('dualBtn');
+            
+            // Reset all buttons
+            indonesiaBtn.classList.remove('bg-purple-700', 'text-white');
+            englishBtn.classList.remove('bg-purple-700', 'text-white');
+            dualBtn.classList.remove('bg-purple-700', 'text-white');
+            
+            indonesiaBtn.classList.add('bg-gray-200', 'text-gray-700');
+            englishBtn.classList.add('bg-gray-200', 'text-gray-700');
+            dualBtn.classList.add('bg-gray-200', 'text-gray-700');
+            
+            // Hide all language versions
+            const indonesiaTexts = document.querySelectorAll('.indonesia');
+            const englishTexts = document.querySelectorAll('.english');
+            
+            indonesiaTexts.forEach(text => text.classList.add('hidden'));
+            englishTexts.forEach(text => text.classList.add('hidden'));
+            
+            // Show selected language
+            if (language === 'indonesia') {
+                indonesiaBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                indonesiaBtn.classList.add('bg-purple-700', 'text-white');
+                indonesiaTexts.forEach(text => text.classList.remove('hidden'));
+            } else if (language === 'english') {
+                englishBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                englishBtn.classList.add('bg-purple-700', 'text-white');
+                englishTexts.forEach(text => text.classList.remove('hidden'));
+            } else if (language === 'dual') {
+                dualBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                dualBtn.classList.add('bg-purple-700', 'text-white');
+                indonesiaTexts.forEach(text => text.classList.remove('hidden'));
+                englishTexts.forEach(text => text.classList.remove('hidden'));
+            }
+        }
+        
+        // Show name input modal
+        function showNameInputModal(songId = '') {
+            selectedSong = songId;
+            document.getElementById('nameInputModal').classList.remove('hidden');
+        }
+        
+        // Close name input modal
+        function closeNameInputModal() {
+            document.getElementById('nameInputModal').classList.add('hidden');
+        }
+        
+        // Start quiz
+        function startQuiz() {
+            userName = document.getElementById('userName').value.trim();
+            
+            if (userName === '') {
+                alert('Silakan masukkan nama Anda.');
+                return;
+            }
+            
+            // Set user name in quiz
+            document.getElementById('quizUserName').textContent = userName;
+            
+            // Reset quiz
+            currentQuestion = 1;
+            quizScore = 0;
+            document.getElementById('quizScore').textContent = quizScore;
+            document.getElementById('questionNumber').textContent = currentQuestion;
+            
+            // Hide all questions and show the first one
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                question.classList.add('hidden');
+            });
+            document.getElementById('question1').classList.remove('hidden');
+            
+            // Reset navigation buttons
+            document.getElementById('prevBtn').classList.add('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+            document.getElementById('nextBtn').textContent = 'Selanjutnya';

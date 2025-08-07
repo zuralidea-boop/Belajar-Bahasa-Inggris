@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemilang Hatiku Quiz</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #333;
+    }
+    header {
+      background: #ff758c;
+      color: white;
+      padding: 20px 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 10px;
+    }
+    main {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 720px;
+      padding: 25px 30px 40px;
+      margin-bottom: 40px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type=text] {
+      width: 100%;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 2px solid #ff758c;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      outline-offset: 2px;
+    }
+    input[type=radio] {
+      margin-right: 10px;
+      accent-color: #ff758c;
+    }
+    .question {
+      background: #ffe4e6;
+      border-left: 6px solid #ff758c;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+    .question h3 {
+      margin: 0 0 12px 0;
+      font-weight: 700;
+      color: #b0304a;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button {
+      background: #ff758c;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      padding: 12px 0;
+      width: 100%;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255,117,140,0.5);
+    }
+    button:hover {
+      background: #e65474;
+    }
+    .result, .leaderboard {
+      margin-top: 25px;
+      padding: 15px 20px;
+      background: #ffdde1;
+      border-radius: 12px;
+      border: 2px solid #ff758c;
+      font-weight: 700;
+      color: #a72e47;
+    }
+    .correct {
+      color: green;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .incorrect {
+      color: #b0304a;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .leaderboard h3 {
+      margin-top: 0;
+      text-align: center;
+      color: #a72e47;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      border: 1px solid #ff758c;
+      padding: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+    th {
+      background: #ff758c;
+      color: white;
+    }
+    footer {
+      color: white;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>🎵 Gemilang Hatiku Quiz 🎵</header>
+  <main>
+    <div>
+      <label for="username">Enter your name:</label>
+      <input type="text" id="username" placeholder="Your name here" />
+    </div>
+    <form id="quizForm">
+      <!-- Questions inserted by JS -->
+    </form>
+    <button id="submitBtn">Submit Answers</button>
+    <div class="result" id="result" style="display:none;"></div>
+    <div class="leaderboard" id="leaderboard" style="display:none;">
+      <h3>🏆 Leaderboard - Top 5 🏆</h3>
+      <table>
+        <thead>
+          <tr><th>Rank</th><th>Name</th><th>Score</th><th>Time (s)</th></tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Made with ❤️ for SMP Students</footer>
+
+  <script>
+    const fullQuestions = [
+     { question: "Who is the singer of the song 'Kupu-Kupu'?", options: ["Tiara Andini", "Agnes Monica", "Isyana Sarasvati", "Rizky Febian"], answer: "Tiara Andini" },
+{ question: "What is the main theme of the song 'Kupu-Kupu'?", options: ["Change", "Love", "Friendship", "Sadness"], answer: "Change" },
+{ question: "What does the 'butterfly' symbolize in the song?", options: ["Symbol of change", "Symbol of love", "Symbol of sadness", "Symbol of happiness"], answer: "Symbol of change" },
+{ question: "What does the butterfly represent in this song?", options: ["Freedom", "Sadness", "Fear", "Disappointment"], answer: "Freedom" },
+{ question: "How does the singer feel in the song 'Kupu-Kupu'?", options: ["Happy", "Doubtful", "Determined", "Angry"], answer: "Doubtful" },
+{ question: "What does the singer want to achieve in this song?", options: ["Find herself", "Forget love", "Cry", "Give up"], answer: "Find herself" },
+{ question: "What is meant by 'butterfly wings' in the song?", options: ["Strength and hope", "Sadness and sorrow", "Disappointment and hatred", "Anger and emotion"], answer: "Strength and hope" },
+{ question: "In the song, what is often mentioned as new hope?", options: ["Butterfly", "Star", "Sun", "Rainbow"], answer: "Butterfly" },
+{ question: "Which part of the song is repeated?", options: ["Chorus", "Bridge", "Intro", "Outro"], answer: "Chorus" },
+{ question: "What is the mood of the music in 'Kupu-Kupu'?", options: ["Melancholic", "Cheerful", "Relaxed", "Energetic"], answer: "Melancholic" },
+{ question: "What message does Tiara Andini want to convey through this song?", options: ["Don't be afraid to change", "Always be happy", "Never give up", "Be careful in love"], answer: "Don't be afraid to change" },
+{ question: "What does the lyric 'fly high and free' mean in the song?", options: ["Chasing dreams", "Free from problems", "Flying to the clouds", "Becoming a butterfly"], answer: "Chasing dreams" },
+{ question: "What is the genre of the song 'Kupu-Kupu'?", options: ["Pop", "Rock", "Jazz", "Dangdut"], answer: "Pop" },
+{ question: "What color is often associated with butterflies in the song?", options: ["Bright colors", "Black and white", "Dark red", "Dark blue"], answer: "Bright colors" },
+{ question: "What makes the song emotional?", options: ["Lyrics and Tiara's vocals", "Fast beat", "Rock instruments", "Choreography"], answer: "Lyrics and Tiara's vocals" },
+{ question: "What does Tiara want to say about herself in this song?", options: ["Process of change and growth", "Heartbreak", "Sadness", "Anger"], answer: "Process of change and growth" },
+{ question: "What word is often repeated in the song 'Kupu-Kupu'?", options: ["Fly", "Fall", "Dream", "Love"], answer: "Fly" },
+{ question: "What does the butterfly symbolize in popular culture that fits this song?", options: ["Transformation and freedom", "Sadness and loss", "Anger and disappointment", "Happiness and celebration"], answer: "Transformation and freedom" },
+{ question: "Which part of the song is usually most memorable to listeners?", options: ["Chorus", "Verse", "Bridge", "Intro"], answer: "Chorus" },
+{ question: "How does Tiara describe the future in the song 'Kupu-Kupu'?", options: ["Full of hope", "Dark and gloomy", "Uncertain", "Sad"], answer: "Full of hope" },
+{ question: "What does the singer want to let go of in this song?", options: ["Doubt", "Old love", "Disappointment", "Grief"], answer: "Doubt" },
+{ question: "What is compared to butterfly wings in the song?", options: ["Strength to move forward", "Obstacle", "Heavy sadness", "Lost hope"], answer: "Strength to move forward" },
+{ question: "What is the symbol of freedom in the song?", options: ["The butterfly flying", "Sunlight", "River water", "Flower"], answer: "The butterfly flying" },
+{ question: "Who wrote the song 'Kupu-Kupu'?", options: ["Tiara Andini and other songwriters", "Tiara Andini alone", "Another singer", "Foreign songwriter"], answer: "Tiara Andini and other songwriters" },
+{ question: "What does the singer want to achieve after overcoming hard times according to the song?", options: ["Become stronger", "Keep crying", "Avoid problems", "Give up"], answer: "Become stronger" },
+    ];
+
+    // Shuffle function
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // Select 10 random questions
+    const questions = shuffleArray(fullQuestions.slice()).slice(0, 10);
+
+    const quizForm = document.getElementById('quizForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultDiv = document.getElementById('result');
+    const leaderboardDiv = document.getElementById('leaderboard');
+    const leaderboardBody = document.getElementById('leaderboardBody');
+    const usernameInput = document.getElementById('username');
+
+    // Timer setup
+    let startTime;
+    let timerInterval;
+
+    function startTimer() {
+      startTime = Date.now();
+    }
+
+    function getElapsedSeconds() {
+      return Math.floor((Date.now() - startTime) / 1000);
+    }
+
+    // Render questions
+    function renderQuestions() {
+      quizForm.innerHTML = '';
+      questions.forEach((q, i) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        qDiv.innerHTML = `
+          <h3>Q${i + 1}. ${q.question}</h3>
+          <div class="options">
+            ${q.options.map((opt, idx) => `
+              <label>
+                <input type="radio" name="q${i}" value="${opt}" required />
+                ${opt}
+              </label>
+            `).join('')}
+          </div>
+        `;
+        quizForm.appendChild(qDiv);
+      });
+    }
+
+    // Calculate score
+    function calculateScore() {
+      let score = 0;
+      for (let i = 0; i < questions.length; i++) {
+        const selected = quizForm[`q${i}`];
+        if (selected) {
+          const checked = Array.from(selected).find(input => input.checked);
+          if (checked && checked.value === questions[i].answer) {
+            score++;
+          }
+        }
+      }
+      return score;
+    }
+
+    // Show result
+    function showResult(score, time) {
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `<p>You scored <strong>${score} / ${questions.length}</strong> in <strong>${time}</strong> seconds.</p>`;
+    }
+
+    // Save score to localStorage leaderboard
+    function saveScore(name, score, time) {
+      if (!name) {
+        alert('Please enter your name!');
+        return false;
+      }
+      const leaderboard = JSON.parse(localStorage.getItem('gemilangLeaderboard') || '[]');
+
+      leaderboard.push({ name: name.trim(), score, time });
+      // Sort descending by score, then ascending by time
+      leaderboard.sort((a, b) => b.score - a.score || a.time - b.time);
+      // Keep top 5 only
+      if (leaderboard.length > 5) leaderboard.length = 5;
+
+      localStorage.setItem('gemilangLeaderboard', JSON.stringify(leaderboard));
+      return true;
+    }
+
+    // Show leaderboard
+    function showLeaderboard() {
+      const leaderboard = JSON.parse(localStorage.getItem('gemilangLeaderboard') || '[]');
+      leaderboardBody.innerHTML = '';
+      if (leaderboard.length === 0) {
+        leaderboardBody.innerHTML = '<tr><td colspan="4">No scores yet</td></tr>';
+      } else {
+        leaderboard.forEach((entry, idx) => {
+          leaderboardBody.innerHTML += `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${entry.name}</td>
+              <td>${entry.score}</td>
+              <td>${entry.time}</td>
+            </tr>`;
+        });
+      }
+      leaderboardDiv.style.display = 'block';
+    }
+
+    // On submit
+    submitBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!usernameInput.value.trim()) {
+        alert('Please enter your name before submitting.');
+        usernameInput.focus();
+        return;
+      }
+      // Check all questions answered
+      for (let i = 0; i < questions.length; i++) {
+        const radios = document.getElementsByName(`q${i}`);
+        if (![...radios].some(r => r.checked)) {
+          alert(`Please answer question ${i + 1}`);
+          return;
+        }
+      }
+
+      const score = calculateScore();
+      const time = getElapsedSeconds();
+
+      showResult(score, time);
+
+      if(saveScore(usernameInput.value, score, time)) {
+        showLeaderboard();
+      }
+
+      // Disable submit to prevent re-submitting
+      submitBtn.disabled = true;
+      // Disable inputs
+      [...quizForm.elements].forEach(el => el.disabled = true);
+      usernameInput.disabled = true;
+    });
+
+    // Initialize
+    renderQuestions();
+    startTimer();
+  </script>
+</body>
+</html>

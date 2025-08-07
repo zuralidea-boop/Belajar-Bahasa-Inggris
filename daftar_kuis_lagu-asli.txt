@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daftar Lagu Futuristik</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto&display=swap');
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Roboto', sans-serif;
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(30, 40, 60, 0.8);
+      border-radius: 15px;
+      box-shadow: 0 0 30px #0ff, 0 0 50px #0ff inset;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 500;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #00fff7;
+      text-shadow: 0 0 10px #00fff7, 0 0 20px #00fff7;
+    }
+
+    ul.song-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul.song-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #203a43, #2c5364);
+      box-shadow:
+        0 0 8px #00fff7,
+        inset 0 0 5px #00fff7;
+      cursor: pointer;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    ul.song-list li:hover {
+      background: linear-gradient(90deg, #00fff7, #00bcd4);
+      box-shadow:
+        0 0 20px #00fff7,
+        inset 0 0 15px #00fff7;
+      color: #001f25;
+      font-weight: 600;
+    }
+
+    ul.song-list li .song-info {
+      flex-grow: 1;
+      padding-right: 15px;
+      user-select: none;
+    }
+
+    ul.song-list li .song-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    ul.song-list li .song-artist {
+      font-size: 0.85rem;
+      color: #a0e9f7;
+      margin-top: 4px;
+    }
+
+    button.play-btn {
+      background: transparent;
+      border: none;
+      color: #00fff7;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      outline-offset: 2px;
+    }
+
+    button.play-btn:hover {
+      color: #00bcd4;
+      transform: scale(1.2);
+    }
+
+    /* Icon Play (CSS only) */
+    button.play-btn::before {
+      content: '';
+      display: inline-block;
+      margin-right: 6px;
+      border-style: solid;
+      border-width: 10px 0 10px 16px;
+      border-color: transparent transparent transparent #00fff7;
+      vertical-align: middle;
+      transition: border-color 0.3s ease;
+    }
+
+    button.play-btn:hover::before {
+      border-color: transparent transparent transparent #00bcd4;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daftar Lagu</h1>
+    <ul class="song-list">
+      <li>
+        <div class="song-info">
+          <div class="song-title">Gemintang Hatiku</div>
+          <div class="song-artist">Tiara Andini</div>
+        </div>   
+<button onclick="window.location.href='kuis-gemintang-hatiku.html'""kuis-gemintang-hatiku.html"">Mainkan</button>
+      </li>
+      <li>
+        <div class="song-info">
+          <div class="song-title">Terlukis Indah</div>
+          <div class="song-artist">Rizky Febian Ft Ziva Magnolya</div>
+        </div>
+        <button onclick="window.location.href='kuis-terlukis-indah.html'""kuis-terlukis-indah.html"">Mainkan</button>
+      </li>
+      <li>
+        <div class="song-info">
+          <div class="song-title">Energi</div>
+          <div class="song-artist">Tulus</div>
+        </div>
+        <button onclick="window.location.href='kuis-kupu-kupu.html'""kuis-kupu-kupu.html"">Mainkan</button>
+      </li>
+      <li>
+        <div class="song-info">
+          <div class="song-title">Hingga Tua Bersama</div>
+          <div class="song-artist">Rizky Febian</div>
+        </div>
+        <button onclick="window.location.href='kuis-gemintang-hatiku.html'""kuis-gemintang-hatiku.html"">Mainkan</button>
+      </li>
+      <li>
+        <div class="song-info">
+          <div class="song-title">Cooming Soon</div>
+          <div class="song-artist">Cooming Soon</div>
+        </div>
+        <button class="play-btn" aria-label="Play Pelita"></button>
+      </li>
+    </ul>
+  </div>
+</body>
+</html>

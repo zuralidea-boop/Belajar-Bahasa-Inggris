@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kupu-Kupu</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fdf6ff; padding: 20px; }
+    h1, h2 { text-align: center; color: #333; }
+    .player { text-align: center; margin-bottom: 20px; }
+    .language-toggle { text-align: center; margin-bottom: 20px; }
+    .lyrics { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    button { padding: 8px 16px; margin: 0 5px; border: none; border-radius: 5px; background: #6a0dad; color: white; cursor: pointer; }
+    button:hover { background: #4b0082; }
+    pre { white-space: pre-wrap; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>Kupu-Kupu</h1>
+  <div class="player">
+    <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/SxQEiq4NZqk"
+      frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+
+  <div class="language-toggle">
+    <button onclick="showLyrics('id')">Bahasa Indonesia</button>
+    <button onclick="showLyrics('en')">English</button>
+  </div>
+
+  <div class="lyrics">
+    <h2 id="lyrics-title">Lirik Bahasa Indonesia</h2>
+    <pre id="lyrics-text"></pre>
+  </div>
+
+  <script>
+    const lyricsID = `
+Betapa mudahnya kaubuat pipi merona
+Ah-ah, ah
+Jantungku terpompa setiap kita berjumpa
+
+Tak pernah kurasa tak berdaya
+Tanpa bual kata-kata
+Hatiku terbaca
+Hatimulah yang kupuja
+
+
+Wahai cinta, beri pertanda
+Dengar kupu-kupu yang bicara
+Bisingkan dada
+Melantunkan nada asmara
+Andai cinta setangkai bunga
+Takkan buat kau layu dan kecewa
+'Kan kujaga binar hatinya
+
+Betapa murahnya kaubuat hati merana
+(Kaubuat hati merana)
+Sesaat tak jumpa, jantungku hilang irama
+(Sesaat tak jumpa, hilang irama)
+
+Tak pernah kurasa tak berdaya
+Tanpa bual kata-kata
+Hatiku terbaca
+Hatimulah yang kupuja
+
+Wahai cinta, beri pertanda
+Dengar kupu-kupu yang bicara
+Bisingkan dada
+Melantunkan nada asmara
+Andai cinta setangkai bunga
+Takkan buat kau layu dan kecewa
+'Kan kujaga binar hatinya
+
+(La-la)
+jangan hentikan kepak sayapmu
+Sintas hinggapi permai hatiku
+(La-la)
+jaga bara, kau jadi apiku
+Sinyal menyala di radar hatiku
+
+Wahai cinta, beri per tanda
+Dengar kupu-kupu yang bicara
+Bisingkan dada
+Melantunkan nada asmara
+Andaikan cinta setangkai bunga
+Takkan buat kau layu dan kecewa
+'Kan kujaga binary hatinya
+(Cinta, beri pertanda)
+(Kupu-kupu yang bicara)
+Bisingkan dada
+(bisingkan dada)
+(Melantunkan nada asmara
+
+Andai cinta setangkai bunga
+Takkan buat kau layu dan kecewa
+Oh, 'kan kujaga binary hatinya
+
+(Na, na-na-na-na, na, na-na-na-na)
+'Kan kujaga binar hatinya
+(Kujaga binar hatinya)
+Ah-ha-ah
+`;
+
+    const lyricsEN = `
+How easy you make my cheeks blush
+Ah-ah, ah
+My heart pumps every time we meet
+
+I never felt helpless
+Without words
+My heart is read
+Your heart is the one I adore
+
+Oh love, give me a sign
+Hear the butterflies talking
+Whisper my chest
+Singing a love note
+If only love were a flower
+Wouldn't make you wilt and be disappointed
+'I'll guard the sparkle of her heart
+
+How cheap you make my heart suffer
+(You make my heart suffer)
+For a moment I don't meet, my heart loses its rhythm
+(For a moment I don't meet, it loses its rhythm)
+
+I never felt helpless
+Without words
+My heart is read
+Your heart is the one I adore
+
+Oh love, give me a sign
+Hear the butterflies talking
+Whisper my chest
+Singing a love note
+If only love were a flower
+Wouldn't make you wilt and be disappointed
+'I'll guard the sparkle of her heart
+
+(La-la)
+don't stop flapping your wings
+Sintas landed on the beauty of my heart
+(La-la)
+guard the embers, you become my fire
+Signals are burning on my heart's radar
+
+Oh love, give a sign
+Hear the talking butterfly
+Whisper your chest
+Singing a love note
+If love were a flower
+Wouldn't make you wilt and disappointed
+'I'll guard the binary of her heart
+(Love, give a sign)
+(Talking butterfly)
+Whisper your chest
+(Whisper your chest)
+(Singing a love note
+
+If love were a flower
+Would not make you wilt and disappointed
+Oh, 'I'll guard the binary of her heart
+
+(Na, na-na-na-na, na, na-na-na-na)
+'I'll guard the twinkle of her heart
+(I'll guard the twinkle of her heart)
+Ah-ha-ah
+`;
+
+    function showLyrics(lang) {
+      const title = document.getElementById('lyrics-title');
+      const text = document.getElementById('lyrics-text');
+      if (lang === 'id') {
+        title.innerText = 'Lirik Bahasa Indonesia';
+        text.innerText = lyricsID.trim();
+      } else {
+        title.innerText = 'English Translation';
+        text.innerText = lyricsEN.trim();
+      }
+    }
+
+    // Tampilkan lirik ID saat pertama kali halaman dimuat
+    showLyrics('id');
+  </script>
+</body>
+<div style="text-align: center; margin: 50px 0;">
+  <a href="index.html" style="text-decoration: none;">
+    <button style="
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    "
+    onmouseover="this.style.transform='scale(1.05)'"
+    onmouseout="this.style.transform='scale(1)'">
+      ⬅️ Back to Home
+    </button>
+  </a>
+</div>
+</html>

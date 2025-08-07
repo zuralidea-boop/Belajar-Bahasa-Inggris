@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemintang Hatiku</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; padding: 20px; }
+    h1, h2 { text-align: center; color: #333; }
+    .player { text-align: center; margin-bottom: 20px; }
+    .language-toggle { text-align: center; margin-bottom: 20px; }
+    .lyrics { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+    button { padding: 8px 16px; margin: 0 5px; border: none; border-radius: 5px; background: #007bff; color: white; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    pre { white-space: pre-wrap; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>Gemintang Hatiku</h1>
+  <div class="player">
+    <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/H_x8_LXwTW4"
+      frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+
+  <div class="language-toggle">
+    <button onclick="showLyrics('id')">Bahasa Indonesia</button>
+    <button onclick="showLyrics('en')">English</button>
+  </div>
+
+  <div class="lyrics">
+    <h2 id="lyrics-title">Lirik Bahasa Indonesia</h2>
+    <pre id="lyrics-text">
+Sejak pertama bertemu dirinya  
+Hati tak bisa berpaling darinya  
+
+Tak ada setitik ragu  
+Jalani sisa hidup bersama  
+
+Hati ini  
+Terbius candu asmaramu  
+Namamu melintang di hatiku  
+Kemilau gemintang di hatiku  
+
+Senyumanmu oh kasih  
+Hiasi bingkai asmaraku  
+Kau menjadi bintang di hatiku  
+Kemilau gemintang di hatiku  
+
+Meski mentari terangi dunia  
+Sinar matamu kalahkan semua cahaya  
+
+Tak ada setitik ragu  
+Jalani sisa hidup bersama  
+
+Hati ini  
+Terbius candu asmaramu  
+Namamu melintang di hatiku  
+Kemilau gemintang di hatiku  
+
+Senyumanmu oh kasih  
+Hiasi bingkai asmaraku  
+Kau menjadi bintang di hatiku  
+Kemilau gemintang di hatiku  
+
+Tak ada kata yang mampu melukiskan rasa  
+Cerita antara kita berdua  
+Wahai pelita nurani  
+Sinarmu terang abadi  
+
+Hati ini  
+Terbius candu asmaramu  
+Namamu melintang di hatiku  
+Kemilau gemintang di hatiku  
+
+Senyumanmu oh kasih  
+Hiasi bingkai asmaraku  
+Kau menjadi bintang di hatiku  
+Kemilau gemintang, gemintang di hatiku  
+
+Namamu melintang di hatiku  
+Kemilau gemintang di hatiku  
+Senyumanmu oh kasih  
+Kau menjadi bintang di hatiku  
+Kemilau gemintang di hatiku  
+Oh kasih
+    </pre>
+  </div>
+
+  <script>
+    const lyricsID = document.getElementById('lyrics-text').innerText;
+    const lyricsEN = `
+Since the first time I met her
+My heart couldn't look away
+
+No trace of doubt remains
+Living the rest of life together
+
+This heart is
+Intoxicated by your love
+Your name shines in my heart
+The sparkle of starlight in my heart
+
+Your smile, oh dear
+Adorns my love's frame
+You become the star in my heart
+The sparkle of starlight in my heart
+
+Even though the sun lights the world
+Your eyes outshine every light
+
+No trace of doubt remains
+Living the rest of life together
+
+This heart is
+Intoxicated by your love
+Your name shines in my heart
+The sparkle of starlight in my heart
+
+Your smile, oh dear
+Adorns my love's frame
+You become the star in my heart
+The sparkle of starlight in my heart
+
+No words can describe this feeling
+A story about the two of us
+Oh light of conscience
+Your light shines eternally
+
+This heart is
+Intoxicated by your love
+Your name shines in my heart
+The sparkle of starlight in my heart
+
+Your smile, oh dear
+Adorns my love's frame
+You become the star in my heart
+The sparkle of starlight, starlight in my heart
+
+Your name shines in my heart
+The sparkle of starlight in my heart
+Your smile, oh dear
+You become the star in my heart
+The sparkle of starlight in my heart
+Oh dear`;
+    function showLyrics(lang) {
+      const title = document.getElementById('lyrics-title');
+      const text = document.getElementById('lyrics-text');
+      if (lang === 'id') {
+        title.innerText = 'Lirik Bahasa Indonesia';
+        text.innerText = lyricsID;
+      } else {
+        title.innerText = 'English Translation';
+        text.innerText = lyricsEN.trim();
+      }
+    }
+  </script>
+<div style="text-align: center; margin: 50px 0;">
+  <a href="index.html" style="text-decoration: none;">
+    <button style="
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    "
+    onmouseover="this.style.transform='scale(1.05)'"
+    onmouseout="this.style.transform='scale(1)'">
+      ⬅️ Back to Home
+    </button>
+  </a>
+</div>
+</body>
+</html>
